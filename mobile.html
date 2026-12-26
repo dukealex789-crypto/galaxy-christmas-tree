@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no,email=no" />
+  <meta name="x5-page-mode" content="app" />
+  <meta name="theme-color" content="#050308" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="renderer" content="webkit" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+  <title>Galaxy Christmas Tree · 星河粒子圣诞树（手机 & iPad 4K 专属版）</title>
+  <style>
+    @font-face {
+      font-family: "Great Vibes";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("./fonts/great-vibes-latin-400-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Cormorant Garamond";
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url("./fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2");
+    }
+  </style>
+  <script>window.__GALAXY_EDITION__ = 'mobile';</script>
+  <script type="module" crossorigin src="./assets/main-DXGXgG32.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-BA1Im_QW.css">
+</head>
+<body class="intro-pending edition-mobile">
+  <!-- 立体翻书开场 + 红线勾勒转场 -->
+  <div id="book-intro-stage" role="button" tabindex="0" aria-label="点击翻开圣诞星愿书">
+    <canvas id="book-stars-canvas"></canvas>
+    <button id="btn-skip-book-intro" class="book-skip-btn" type="button">跳过开场</button>
+    <div class="book-scene" id="book-scene">
+      <div class="book-3d">
+        <div class="book-back-page">
+          <div class="book-letter-header"><span>WINTER WISHES</span><span>✦ 12.25 ✦</span></div>
+          <div class="book-letter-body">
+            <div class="book-letter-to" id="book-letter-to">Dear 谭欣蕾，</div>
+            <div id="book-letter-body-lines">
+              <div class="book-letter-line">我对着圣诞树许愿，祈祷以后的每个冬天，都有你陪在我身边</div>
+              <div class="book-letter-wish">愿此冬，有你相依</div>
+              <div class="book-letter-sign">-----最爱你的兰兴文</div>
+            </div>
+          </div>
+          <div class="book-letter-footer">✦ MERRY CHRISTMAS ✦</div>
+        </div>
+        <div class="book-cover">
+          <div class="book-cover-front">
+            <div class="book-spine"></div>
+            <div style="font-size:11px;letter-spacing:0.22em;color:rgba(245,208,138,0.72);">WINTER EDITION</div>
+            <div class="book-emblem">
+              <svg width="48" height="48" viewBox="0 0 64 64" fill="none">
+                <path d="M32 6L36 22L52 18L40 30L56 38L38 40L44 56L32 45L20 56L26 40L8 38L24 30L12 18L28 22L32 6Z" stroke="#f5d08a" stroke-width="2" fill="rgba(245,208,138,0.18)"/>
+                <circle cx="32" cy="32" r="5" fill="#f5d08a"/>
+              </svg>
+            </div>
+            <div>
+              <div class="book-title">冬日星愿书</div>
+              <div class="book-subtitle">冬夜星河 · 圣诞之约</div>
+            </div>
+            <div style="font-size:11px;letter-spacing:0.18em;color:rgba(255,255,255,0.5);">GALAXY CHRISTMAS TREE</div>
+          </div>
+          <div class="book-cover-inner">
+            <div class="kaiti" style="font-size:17px;letter-spacing:0.14em;color:#7c5630;">星河为证 · 岁岁相依</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="book-prompt-text" id="book-prompt-text">点击屏幕或按任意键，翻开圣诞书页</div>
+  </div>
+
+  <div id="redline-transition-stage">
+    <canvas id="redline-transition-canvas"></canvas>
+    <button id="btn-skip-redline" class="book-skip-btn" type="button">直接进入圣诞树</button>
+  </div>
+
+  <canvas id="scene" aria-label="3D 星河粒子圣诞树交互画布" tabindex="0"></canvas>
+
+  <h1
+    id="greeting"
+    class="greeting"
+    title="点击编辑祝福语（Enter 确认）"
+    aria-label="圣诞祝福语，点击可修改"
+  >Merry Christmas</h1>
+
+  <div id="greeting-bilingual" class="greeting-bilingual" aria-label="双语圣诞寄语">
+    <div class="bilingual-zh">
+      <p>借代码续上只下了一日的雪</p>
+      <p class="bilingual-zh-sign">圣诞快乐，天天开心，笑一笑咯---兰</p>
+    </div>
+    <div class="bilingual-en">
+      <p>With lines of code, I prolong the snow that fell for just a day.</p>
+      <p class="bilingual-en-sign">Merry Christmas — stay happy always, and give me a little smile. — Lan</p>
+    </div>
+  </div>
+
+  <div class="toolbar" role="toolbar" aria-label="圣诞树控制栏">
+    <button id="btn-rotate" class="tool-btn icon-btn" title="暂停/继续旋转 (Space)" aria-label="暂停自动旋转">❚❚</button>
+    <button id="btn-replay" class="tool-btn icon-btn" title="重播开场动画 (I)" aria-label="重播开场动画">✦</button>
+    <button id="btn-mode" class="tool-btn" title="切换圣诞树与星云散开 (X)" aria-label="切换树形或星云模式">
+      <span id="mode-label">星云散开</span>
+    </button>
+    <button id="btn-photo-fireworks" class="tool-btn" type="button" aria-pressed="false">烟花秀</button>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <div id="theme-group" class="theme-group" role="group" aria-label="主题配色切换"></div>
+    <div class="divider" aria-hidden="true"></div>
+    <div id="aurora-group" class="aurora-group" role="group" aria-label="极光背景色切换" title="极光背景色"></div>
+
+    <div class="divider mobile-break" aria-hidden="true"></div>
+
+    <label class="quality-wrap" for="select-quality">
+      <span class="quality-title">画质</span>
+      <select id="select-quality" aria-label="渲染画质">
+        <option value="low">流畅</option>
+        <option value="medium">标准</option>
+        <option value="high">精细</option>
+        <option value="ultra" selected>4K超清</option>
+      </select>
+    </label>
+
+    <button id="btn-cam" class="tool-btn cam-btn" title="开启摄像头手势交互" aria-label="开启或关闭手势控制">
+      <span class="cam-dot" aria-hidden="true"></span>
+      <span>手势</span>
+    </button>
+    <button id="btn-photos" class="tool-btn" title="管理交互照片挂件 (G)" aria-label="管理照片挂件">
+      <span>照片</span>
+      <span id="photo-badge" class="photo-badge hidden">0</span>
+    </button>
+    <button id="btn-blessing" class="tool-btn" title="编辑开场结束后的祝福文字" aria-label="编辑祝福文字">祝福</button>
+    <a id="make-own-tree" class="tool-btn hidden">制作我的圣诞树</a>
+
+    <button id="btn-reset" class="tool-btn" title="重置视角 (R)" aria-label="重置相机视角">重置</button>
+    <button id="btn-toolbar-landscape" class="tool-btn" type="button" hidden>横屏</button>
+    <button id="btn-full" class="tool-btn" type="button" title="切换全屏 (F)" aria-label="切换全屏">全屏</button>
+    <button id="btn-heart-wall" class="tool-btn" type="button" aria-pressed="false" title="展开/收起 3D 爱心拍立得照片墙 (W / 双手比心🫶)">🖼 3D照片墙</button>
+    <button id="btn-heart" class="tool-btn" type="button" aria-pressed="false" title="粒子散开后切换 3D 星河爱心">💖 比心</button>
+    <button id="btn-snow" class="tool-btn" type="button" aria-pressed="false" title="点击开启或关闭漫天暴风雪（开启手势后对着镜头嘟嘴即可吹雪，收嘴即停）">❄️ 吹气下雪</button>
+    <button id="btn-town" class="tool-btn active" type="button" aria-pressed="true" title="开启或隐藏远景童话雪地小镇暖光剪影">🏰 雪镇</button>
+    <button id="btn-santa" class="tool-btn" type="button" aria-pressed="false" title="召唤或关闭飞翔的圣诞老人">圣诞老人</button>
+    <button id="btn-music-next" class="tool-btn" type="button" title="切换圣诞曲目与上传音频 (N)" aria-label="切换下一首曲目">切歌</button>
+    <button id="btn-audio-upload" class="tool-btn" type="button" title="自由上传本地音频与查看保姆级教程">上传音频</button>
+    <button id="btn-book-replay" class="tool-btn" type="button" title="重看翻书与红线勾勒转场">翻书</button>
+    <button id="btn-toolbar-hide" class="tool-btn" title="隐藏控制栏 (H)" aria-label="收起设置">收起</button>
+    <div id="status" class="status">正在点亮星河…</div>
+  </div>
+  <button id="btn-toolbar-show" class="toolbar-restore hidden" type="button" title="展开设置 (H)" aria-label="展开设置">
+    <svg class="toolbar-restore-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <span class="toolbar-restore-label">设置</span>
+  </button>
+  <button id="btn-landscape" class="landscape-toggle" type="button" hidden>横屏</button>
+  <button id="btn-sound" class="sound-toggle pending" type="button" title="音乐已默认开启，点击开始播放 (M)" aria-label="音乐已默认开启，点击开始播放" aria-pressed="true">
+    <svg class="sound-icon sound-icon-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l11-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="17" cy="16" r="3"/>
+    </svg>
+    <svg class="sound-icon sound-icon-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l11-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="17" cy="16" r="3"/>
+      <path d="M3 3l18 18"/>
+    </svg>
+  </button>
+
+  <div id="intro-poetry" class="intro-poetry hidden" aria-hidden="true">
+    <div id="poetry-letter" class="poetry-letter" title="点击编辑祝福文字">
+      <div id="poetry-to" class="poetry-to"></div>
+      <div id="poetry-lines" class="poetry-lines"></div>
+    </div>
+  </div>
+
+  <div id="hand-reticle" class="hand-reticle hidden" aria-hidden="true"></div>
+
+  <aside id="cam-hud" class="cam-hud hidden" aria-live="polite">
+    <div class="cam-hud-header">
+      <span class="cam-hud-title">手势交互 <em id="cam-hud-gesture-tag" class="cam-hud-tag">待机</em></span>
+      <div class="cam-hud-actions">
+        <button id="btn-cam-collapse" class="cam-close cam-collapse-btn" title="收起或展开摄像头画面" aria-label="收起摄像头画面">收起</button>
+        <button id="btn-cam-close" class="cam-close" title="关闭摄像头" aria-label="关闭摄像头">×</button>
+      </div>
+    </div>
+    <div class="cam-preview-wrap">
+      <video id="webcam-video" playsinline webkit-playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page" t7-video-player-type="inline" muted></video>
+      <canvas id="webcam-canvas" width="208" height="156"></canvas>
+    </div>
+    <div id="gesture-badge" class="gesture-badge">准备中…</div>
+    <div id="cam-progress" class="cam-progress hidden" aria-hidden="true">
+      <div id="cam-progress-bar" class="cam-progress-bar"></div>
+    </div>
+    <div id="cam-error" class="cam-error hidden"></div>
+    <div class="gesture-legend">
+      <span>✊ 聚树 · 🖐 360°爆发</span>
+      <span>🫶 双手比心 → 3D爱心拍立得墙</span>
+      <span>☝️ 单食指仙女棒 / 照片墙选片</span>
+      <span>🤏 单手捏合看图/左右切/上下缩</span>
+      <span>👐 双手捏合拉远放大/靠拢缩小</span>
+      <span>🫰🏻 散开后单手比心 → 3D粒子爱心</span>
+      <span>😗 对着镜头嘟嘴 → 下暴雪（收嘴即停）</span>
+      <button id="btn-heart-calib" class="tool-btn" type="button" style="margin-top:4px;width:100%;font-size:11px;min-height:24px;height:24px;">录制专属🫰🏻比心</button>
+      <div id="cam-wind-meter" class="wind-meter hidden" aria-hidden="true">
+        <div id="cam-wind-fill" class="wind-meter-fill"></div>
+      </div>
+      <span class="gesture-fireworks">
+        3 → 2 → 1 · 烟花秀<br>
+        <svg width="90" height="24" viewBox="0 0 90 24" role="img" aria-label="用同一只手伸出食指、中指和无名指，再依次收起无名指、中指">
+          <defs>
+            <g id="fireworks-hand-palm">
+              <path fill="#e8bf70" d="M4 11.5c-1.4.1-2.5 1.2-2.5 2.7 0 .8.3 1.5.8 2.1l3.1 3.6c1.3 1.5 2.6 2.1 4.8 2.1h3.6c3.7 0 6.2-2.7 6.2-6.2V13c0-1.5-1.1-2.6-2.6-2.6H7.6c-1 0-1.8.6-2.2 1.4-.4-.2-.9-.3-1.4-.3Z"/>
+              <path fill="none" stroke="#946529" stroke-linecap="round" d="M5.4 11.8 8 14.4c.6.6 1.6.8 2.4.5l1.8-.7"/>
+            </g>
+            <path id="fireworks-hand-index" d="M7 12 6.4 5.5"/>
+            <path id="fireworks-hand-middle" d="M11 12V3.5"/>
+          </defs>
+          <g fill="none" stroke="#e8bf70" stroke-width="3.2" stroke-linecap="round">
+            <use href="#fireworks-hand-index"/>
+            <use href="#fireworks-hand-middle"/>
+            <path d="M15 12l.6-6.5"/>
+            <use href="#fireworks-hand-index" x="34"/>
+            <use href="#fireworks-hand-middle" x="34"/>
+            <use href="#fireworks-hand-index" x="68"/>
+          </g>
+          <use href="#fireworks-hand-palm"/>
+          <use href="#fireworks-hand-palm" x="34"/>
+          <use href="#fireworks-hand-palm" x="68"/>
+          <path d="M24 12h7m-3-3 3 3-3 3m30-3h7m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </div>
+  </aside>
+
+  <input id="photo-input" type="file" accept="image/*" multiple class="hidden" />
+
+  <div id="photo-modal" class="photo-modal hidden" role="dialog" aria-modal="true" aria-labelledby="photo-modal-title">
+    <div class="photo-modal-card">
+      <div class="photo-modal-header">
+        <strong id="photo-modal-title">星河照片挂件</strong>
+        <button id="btn-photo-close" class="cam-close" aria-label="关闭照片管理">×</button>
+      </div>
+      <div id="photo-edit-actions" class="photo-modal-actions">
+        <button id="btn-photo-upload" class="tool-btn active">上传静态图</button>
+        <button id="btn-open-media-viewer" class="tool-btn">大图浏览器</button>
+        <button id="btn-photo-clear" class="tool-btn">清空</button>
+        <button id="btn-tree-share" class="tool-btn">分享圣诞树</button>
+        <button id="btn-tree-share-manage" class="tool-btn">管理分享</button>
+        <button id="btn-support-qr" class="tool-btn">赞赏二维码</button>
+      </div>
+      <div class="dual-upload-grid">
+        <div id="upload-box-static" class="dual-upload-box" role="button" tabindex="0">
+          <strong>🖼 静态图片上传</strong>
+          <span>支持 JPG / PNG / WEBP<br/>可多选，同步挂上星河树</span>
+        </div>
+        <div id="upload-box-live" class="dual-upload-box" role="button" tabindex="0">
+          <strong>🎬 实况图片 / 视频上传</strong>
+          <span>支持相册/QQ/微信实况动图<br/>MOV/MP4/GIF · 不限时长</span>
+        </div>
+      </div>
+      <input id="live-media-input" type="file" accept="video/*,image/gif,image/webp,image/apng,.mov,.mp4,.webm,.m4v" multiple class="hidden" />
+      <p id="photo-modal-status" class="photo-modal-tip hidden" role="status"></p>
+      <div id="photo-grid" class="photo-grid"></div>
+      <div id="live-media-grid" class="photo-grid"></div>
+      <p class="photo-modal-tip">张掌或切换「星云散开」查看照片。捏住可放大，松手放回。也可以点击照片打开，再点击画布返回。</p>
+    </div>
+  </div>
+
+  <dialog id="tree-share-dialog" class="tree-share-dialog" aria-labelledby="tree-share-title">
+    <div class="photo-modal-header">
+      <strong id="tree-share-title">分享圣诞树</strong>
+      <form method="dialog">
+        <button id="tree-share-close" class="cam-close" aria-label="关闭分享窗口">×</button>
+      </form>
+    </div>
+    <div id="tree-share-content"></div>
+    <p id="tree-share-status" class="photo-modal-tip" role="status"></p>
+  </dialog>
+
+  <div id="blessing-modal" class="photo-modal hidden" role="dialog" aria-modal="true" aria-labelledby="blessing-modal-title">
+    <div class="photo-modal-card">
+      <div class="photo-modal-header">
+        <strong id="blessing-modal-title">编辑冬日祝福</strong>
+        <button id="btn-blessing-close" class="cam-close" aria-label="关闭祝福编辑">×</button>
+      </div>
+      <label class="blessing-field">
+        <span>称呼 / 抬头</span>
+        <input id="input-blessing-to" class="blessing-input" type="text" maxlength="40" placeholder="例如：TO: 亲爱的你" />
+      </label>
+      <label class="blessing-field">
+        <span>祝福正文（每行一句）</span>
+        <textarea id="input-blessing-body" class="blessing-textarea" rows="6" placeholder="每行输入一句祝福语…"></textarea>
+      </label>
+      <div class="blessing-firework-fields">
+        <label class="blessing-field">
+          <span>祝福者名字（选填）</span>
+          <input id="input-blessing-sender" class="blessing-input" type="text" maxlength="16" placeholder="例如 小雪" />
+        </label>
+        <label class="blessing-field">
+          <span>烟花文字</span>
+          <input id="input-blessing-firework" class="blessing-input" type="text" maxlength="24" placeholder="圣诞快乐" />
+        </label>
+      </div>
+      <div class="photo-modal-actions">
+        <button id="btn-blessing-save" class="tool-btn active">保存并预览</button>
+        <button id="btn-blessing-reset" class="tool-btn">恢复默认</button>
+        <button id="btn-blessing-cancel" class="tool-btn">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="hint" class="hint">单指滑屏旋转 · 双指缩放 · 点屏幕撒星光 · 右上角点设置开启手势/嘟嘴吹雪</div>
+  <div class="brand-mark" aria-hidden="true">✧ Galaxy Christmas Tree ✧</div>
+
+  <canvas id="blessing-finale" class="blessing-finale" role="img" hidden></canvas>
+
+  <div id="webgl-error" class="error-overlay hidden">
+    <strong id="webgl-error-title">无法启动 3D 星河场景</strong>
+    <p id="webgl-error-text">请使用支持 WebGL2 的最新版 Chrome、Edge、Safari 或 Firefox，并开启硬件加速。</p>
+    <div id="share-fallback" class="hidden"></div>
+  </div>
+
+
+  <!-- 自由上传音频 + 保姆级楷体文字教程弹窗 -->
+  <div id="audio-upload-modal" class="photo-modal hidden" role="dialog" aria-modal="true" aria-labelledby="audio-modal-title">
+    <div class="photo-modal-card" style="max-width:560px;">
+      <div class="photo-modal-header">
+        <strong id="audio-modal-title">自由上传背景音乐</strong>
+        <button id="btn-audio-modal-close" class="cam-close" aria-label="关闭音频上传">×</button>
+      </div>
+      <div class="audio-upload-row">
+        <button id="btn-pick-audio" class="tool-btn active" type="button">+ 选择本地音频文件</button>
+        <input id="custom-audio-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac" multiple class="hidden" />
+        <div class="kaiti audio-kaiti-guide">
+          <div style="font-weight:600;color:#fde68a;margin-bottom:3px;">✦ 保姆级音频上传教程（一步一步照着点）：</div>
+          <div>1. 点击左边「+ 选择本地音频文件」按钮；</div>
+          <div>2. 在弹出的文件夹里找到音乐（MP3 / M4A / WAV 均可），点一下再点「打开」；</div>
+          <div>3. 上传后自动播放，点底部「切歌」就能切换到你上传的音乐啦！</div>
+          <button id="btn-open-audio-visual-tutorial" class="kaiti visual-tutorial-btn" type="button">
+            什么？纯文字看不懂？那就看看图片吧 →
+          </button>
+        </div>
+      </div>
+      <p id="custom-audio-status" class="photo-modal-tip hidden" role="status"></p>
+      <div id="custom-audio-playlist" class="custom-track-list"></div>
+    </div>
+  </div>
+
+  <!-- 高清一步步可视化图片教程弹窗（楷体） -->
+  <div id="audio-visual-tutorial-modal" class="photo-modal hidden" role="dialog" aria-modal="true" aria-labelledby="visual-tut-title">
+    <div class="photo-modal-card" style="max-width:740px;">
+      <div class="photo-modal-header">
+        <strong id="visual-tut-title" class="kaiti" style="font-size:20px;color:#fde68a;">✦ 音频上传高清图片教程（零基础保姆级）</strong>
+        <button id="btn-close-audio-visual-tutorial" class="cam-close" aria-label="关闭图片教程">×</button>
+      </div>
+      <div class="visual-tut-grid">
+        <div class="visual-tut-card">
+          <div class="kaiti visual-tut-step">第一步：点「+ 选择本地音频文件」</div>
+          <svg viewBox="0 0 340 150" style="width:100%;height:auto;display:block;border-radius:10px;" xmlns="http://www.w3.org/2000/svg">
+            <rect width="340" height="150" fill="#130b26"/>
+            <rect x="20" y="18" width="300" height="114" rx="12" fill="#1e133a" stroke="rgba(255,255,255,0.18)"/>
+            <rect x="38" y="42" width="142" height="36" rx="10" fill="#9333ea" stroke="#fde68a" stroke-width="2"/>
+            <text x="50" y="64" fill="#fff" font-size="13" font-family="KaiTi, STKaiti, serif">+ 选择本地音频文件</text>
+            <path d="M109 114 L109 84" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M101 93 L109 83 L117 93" stroke="#fde68a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <text x="148" y="110" fill="#fde68a" font-size="14" font-family="KaiTi, STKaiti, serif">点一下这里！</text>
+          </svg>
+          <p class="kaiti visual-tut-desc">点击控制栏「上传音频」后，用鼠标左键（或手指）点一下这个高亮按钮。</p>
+        </div>
+
+        <div class="visual-tut-card">
+          <div class="kaiti visual-tut-step">第二步：找到音乐文件并点「打开」</div>
+          <svg viewBox="0 0 340 150" style="width:100%;height:auto;display:block;border-radius:10px;" xmlns="http://www.w3.org/2000/svg">
+            <rect width="340" height="150" fill="#130b26"/>
+            <rect x="20" y="14" width="300" height="122" rx="10" fill="#f8fafc"/>
+            <rect x="20" y="14" width="300" height="24" rx="10" fill="#e2e8f0"/>
+            <text x="112" y="30" fill="#334155" font-size="11" font-family="KaiTi, STKaiti, serif">选择电脑/手机里的音乐</text>
+            <rect x="30" y="46" width="76" height="80" rx="6" fill="#f1f5f9"/>
+            <text x="40" y="68" fill="#7c3aed" font-size="12" font-family="KaiTi, STKaiti, serif">🎵 音乐</text>
+            <text x="40" y="90" fill="#475569" font-size="12" font-family="KaiTi, STKaiti, serif">📁 下载</text>
+            <rect x="116" y="48" width="192" height="30" rx="6" fill="#ede9fe" stroke="#9333ea" stroke-width="1.5"/>
+            <text x="126" y="67" fill="#4c1d95" font-size="12" font-family="KaiTi, STKaiti, serif">♪ 圣诞浪漫曲.mp3 ✓</text>
+            <rect x="242" y="102" width="66" height="24" rx="6" fill="#9333ea"/>
+            <text x="256" y="118" fill="#fff" font-size="12" font-family="KaiTi, STKaiti, serif">打 开</text>
+          </svg>
+          <p class="kaiti visual-tut-desc">在弹出的窗口里找到你的音乐文件（支持 MP3/M4A/WAV），选中后点右下角「打开」。</p>
+        </div>
+
+        <div class="visual-tut-card">
+          <div class="kaiti visual-tut-step">第三步：自动播放并加入下方歌单</div>
+          <svg viewBox="0 0 340 150" style="width:100%;height:auto;display:block;border-radius:10px;" xmlns="http://www.w3.org/2000/svg">
+            <rect width="340" height="150" fill="#130b26"/>
+            <rect x="20" y="16" width="300" height="118" rx="12" fill="#1e133a" stroke="rgba(245,208,138,0.35)"/>
+            <rect x="34" y="34" width="272" height="30" rx="8" fill="rgba(192,132,252,0.3)" stroke="#c084fc"/>
+            <text x="46" y="53" fill="#fde68a" font-size="13" font-family="KaiTi, STKaiti, serif">▶ 圣诞浪漫曲.mp3（已上传）</text>
+            <rect x="34" y="72" width="272" height="24" rx="7" fill="rgba(255,255,255,0.06)"/>
+            <text x="46" y="88" fill="#cbd5e1" font-size="12" font-family="KaiTi, STKaiti, serif">♪ ❄️ Last Christmas（内置）</text>
+          </svg>
+          <p class="kaiti visual-tut-desc">上传成功会自动开始播放！你可以多次上传，在歌单里点哪首就放哪首。</p>
+        </div>
+
+        <div class="visual-tut-card">
+          <div class="kaiti visual-tut-step">第四步：随时点「切歌」自由切换</div>
+          <svg viewBox="0 0 340 150" style="width:100%;height:auto;display:block;border-radius:10px;" xmlns="http://www.w3.org/2000/svg">
+            <rect width="340" height="150" fill="#130b26"/>
+            <rect x="34" y="48" width="272" height="46" rx="23" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)"/>
+            <rect x="58" y="57" width="96" height="28" rx="14" fill="rgba(168,85,247,0.45)" stroke="#d8b4fe"/>
+            <text x="86" y="75" fill="#fff" font-size="13" font-family="KaiTi, STKaiti, serif">切 歌</text>
+            <rect x="176" y="57" width="106" height="28" rx="14" fill="rgba(236,72,153,0.45)" stroke="#f9a8d4"/>
+            <text x="196" y="75" fill="#fff" font-size="13" font-family="KaiTi, STKaiti, serif">播放 / 暂停</text>
+            <text x="64" y="122" fill="#fde68a" font-size="13" font-family="KaiTi, STKaiti, serif">内置圣诞歌与你的音频无缝循环切换！</text>
+          </svg>
+          <p class="kaiti visual-tut-desc">关闭窗口后，点控制栏的「切歌」即可切到你上传的歌曲，点右下角音符可随时暂停/继续。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 悬浮全屏照片 / 实况 / 视频查看器（支持金色拍立得框、缩略图排、设为封面/本地下载、手势捏合与单指侧划切图） -->
+  <div id="custom-media-viewer" class="custom-media-viewer hidden" role="dialog" aria-modal="true">
+    <button id="custom-viewer-close" class="custom-viewer-close" type="button" aria-label="退出照片查看">×</button>
+    <button id="custom-viewer-prev" class="custom-viewer-arrow prev" type="button" aria-label="上一张">‹</button>
+    <div id="custom-polaroid-frame" class="custom-polaroid-frame" title="点击空白处或松开捏合手势退出，滚轮缩放">
+      <div id="custom-polaroid-wrap" class="custom-polaroid-wrap"></div>
+      <div class="custom-polaroid-caption">
+        <span id="custom-polaroid-title" class="kaiti">冬日回忆</span>
+        <span id="custom-polaroid-index">1 / 1</span>
+      </div>
+      <div class="custom-polaroid-actions">
+        <button id="btn-viewer-cover" class="viewer-mini-btn" type="button">⭐ 设为首张封面</button>
+        <button id="btn-viewer-download" class="viewer-mini-btn" type="button">⬇ 下载保存</button>
+        <button id="btn-viewer-lucky" class="viewer-mini-btn" type="button">🎲 随机抽图</button>
+        <button id="btn-viewer-upload" class="viewer-mini-btn" type="button">➕ 添加照片/实况</button>
+      </div>
+    </div>
+    <button id="custom-viewer-next" class="custom-viewer-arrow next" type="button" aria-label="下一张">›</button>
+    <div id="custom-viewer-thumbs" class="custom-viewer-thumbs" role="tablist" aria-label="照片缩略图导航"></div>
+    <div class="custom-viewer-hint">点空白处或松手退出 · 左右箭头/食指侧划/捏合左右移切图 · 捏合上下移或双手缩放</div>
+  </div>
+
+  <audio id="bgm-audio" src="./audio/last-christmas-opt.mp3" preload="auto" loop playsinline webkit-playsinline x5-playsinline></audio>
+</body>
+</html>
